@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome | University Lost &amp; Found Department{% endblock %}
+
+{% block content %}
+<!-- Landing Hero Section -->
+<section class="landing-hero card">
+    <div class="landing-hero-content">
+        <div class="header-pretitle">
+            <span class="live-dot"></span>
+            <span>UNIVERSITY FACILITIES &amp; CAMPUS SAFETY PORTAL</span>
+        </div>
+        <h1 class="landing-title">Reuniting Lost Campus Belongings with Their Owners</h1>
+        <p class="landing-subtitle">
+            A secure, database-driven Lost &amp; Found portal for students and faculty.
+            Register your university account to report missing items, check recovered inventory,
+            and receive instant notifications when your belongings are found.
+        </p>
+
+        <div class="landing-cta-group">
+            {% if is_authenticated %}
+                <a href="{{ url_for('routes.dashboard') }}" class="btn btn-primary btn-lg">
+                    <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    Open My Dashboard
+                </a>
+                {% if is_admin %}
+                <a href="{{ url_for('routes.report') }}" class="btn btn-secondary btn-lg">
+                    <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    Register Found Item
+                </a>
+                <a href="{{ url_for('routes.admin') }}" class="btn btn-secondary btn-lg">Admin Console</a>
+                {% else %}
+                <a href="{{ url_for('routes.report') }}" class="btn btn-secondary btn-lg">
+                    <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    Report Lost Item
+                </a>
+                {% endif %}
+                <a href="{{ url_for('routes.browse') }}" class="btn btn-secondary btn-lg">Browse Found Items</a>
+            {% else %}
+                <a href="{{ url_for('routes.register') }}" class="btn btn-primary btn-lg">
+                    <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="8.5" cy="7" r="4"/>
+                        <line x1="20" y1="8" x2="20" y2="14"/>
+                        <line x1="23" y1="11" x2="17" y2="11"/>
+                    </svg>
+                    Create Account
+                </a>
+                <a href="{{ url_for('routes.login') }}" class="btn btn-secondary btn-lg">
+                    <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    Sign In
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="landing-metrics-panel">
+        <div class="landing-stat-box">
+            <span class="landing-stat-label">READY TO CLAIM</span>
+            <span class="landing-stat-value">{{ aggregates.found_available }}</span>
+            <span class="landing-stat-hint">Available at Lost &amp; Found Desk</span>
+        </div>
+        <div class="landing-stat-box">
+            <span class="landing-stat-label">RECOVERY RATE</span>
+            <span class="landing-stat-value">{{ aggregates.recovery_rate }}%</span>
+            <span class="landing-stat-hint">{{ aggregates.resolved_lost }} reports resolved</span>
+        </div>
+        <div class="landing-stat-box">
+            <span class="landing-stat-label">PRIVACY ISOLATION</span>
+            <span class="landing-stat-value">100%</span>
+            <span class="landing-stat-hint">Users see only their own records</span>
+        </div>
+        <div class="landing-stat-box">
+            <span class="landing-stat-label">STORAGE ENGINE</span>
+            <span class="landing-stat-value text-mono">SQLite 3</span>
+            <span class="landing-stat-hint">ACID-compliant persistent DB</span>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Steps -->
+<section class="landing-steps-grid">
+    <div class="card landing-step-card">
+        <div class="step-badge">STEP 01</div>
+        <h2 class="step-title">Register &amp; Sign In</h2>
+        <p class="step-desc">Create your personal Student or Faculty account stored securely in SQLite with salted password hashing.</p>
+    </div>
+    <div class="card landing-step-card">
+        <div class="step-badge">STEP 02</div>
+        <h2 class="step-title">Report or Browse Inventory</h2>
+        <p class="step-desc">File a lost item report linked to your private account or browse recovered belongings turned in across campus.</p>
+    </div>
+    <div class="card landing-step-card">
+        <div class="step-badge">STEP 03</div>
+        <h2 class="step-title">Private Alerts &amp; Collection</h2>
+        <p class="step-desc">When the department locates your item, only your account receives the recovery alert and status update.</p>
+    </div>
+</section>
+
+{% if is_admin %}
+<!-- Preview: Recent Available Found Items (Admin Only) -->
+<section class="card">
+    <div class="card-header">
+        <div class="header-with-icon">
+            <svg class="svg-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            </svg>
+            <h2 class="card-title">Recently Found Campus Items</h2>
+        </div>
+        <a href="{{ url_for('routes.browse') }}" class="btn btn-secondary btn-sm">View All Inventory</a>
+    </div>
+
+    <div class="table-container">
+        <table class="app-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item Name</th>
+                    <th>Found Location</th>
+                    <th>Found Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if recent_found %}
+                    {% for item in recent_found %}
+                    <tr>
+                        <td class="text-mono">#{{ item.found_item_id }}</td>
+                        <td>
+                            <strong>{{ item.item_name }}</strong>
+                            {% if item.description %}
+                                <div class="table-subtext">{{ item.description }}</div>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.found_location or '—' }}</td>
+                        <td>{{ item.found_date or '—' }}</td>
+                        <td><span class="status-badge status-{{ item.status|lower }}">{{ item.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="table-empty">No available found items currently cataloged.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% elif is_authenticated %}
+<!-- Signed-in Student / Faculty Personal Workspace Summary -->
+<section class="card luxury-card" style="padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+    <div>
+        <h2 class="card-title" style="margin-bottom: 4px;">Welcome Back, {{ current_user_name }}</h2>
+        <p class="text-muted text-sm">Manage your personal lost item reports, view recovery alerts, and monitor your account dashboard.</p>
+    </div>
+    <div class="landing-cta-group">
+        <a href="{{ url_for('routes.dashboard') }}" class="btn btn-primary btn-sm">My Dashboard</a>
+        <a href="{{ url_for('routes.my_reports') }}" class="btn btn-secondary btn-sm">My Reports</a>
+        <a href="{{ url_for('routes.report') }}" class="btn btn-secondary btn-sm">Report Lost Item</a>
+    </div>
+</section>
+{% else %}
+<!-- Guest Role Experience & Fast Navigation -->
+<section class="card luxury-card" style="padding: 24px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+        <div>
+            <h2 class="card-title" style="margin-bottom: 4px;">Role-Based University Access Control</h2>
+            <p class="text-muted text-sm">To protect campus privacy, records and recovered inventory are scoped strictly by role. Select a role to evaluate:</p>
+        </div>
+        <div class="landing-cta-group">
+            <a href="{{ url_for('routes.login') }}" class="btn btn-primary btn-sm">Sign In to Account</a>
+            <a href="{{ url_for('routes.register') }}" class="btn btn-secondary btn-sm">Create New Account</a>
+        </div>
+    </div>
+
+    <div class="demo-role-grid">
+        <!-- Student Card -->
+        <a href="{{ url_for('routes.login', role='student') }}" class="demo-role-card card-student" style="text-decoration: none; color: inherit;" title="Sign in as Student">
+            <div class="demo-card-top">
+                <span class="demo-user-badge badge-role-student">Student</span>
+            </div>
+            <div>
+                <div class="demo-user-name">Student Portal</div>
+                <div class="demo-user-desc">Personal reports, private claim alerts, campus recovery inquiry</div>
+            </div>
+            <span class="demo-action-btn">Launch Student View &rarr;</span>
+        </a>
+
+        <!-- Faculty Card -->
+        <a href="{{ url_for('routes.login', role='faculty') }}" class="demo-role-card card-faculty" style="text-decoration: none; color: inherit;" title="Sign in as Faculty">
+            <div class="demo-card-top">
+                <span class="demo-user-badge badge-role-faculty">Faculty</span>
+            </div>
+            <div>
+                <div class="demo-user-name">Faculty Portal</div>
+                <div class="demo-user-desc">Academic department inquiries &amp; faculty lost reports</div>
+            </div>
+            <span class="demo-action-btn">Launch Faculty View &rarr;</span>
+        </a>
+
+        <!-- Admin Card -->
+        <a href="{{ url_for('routes.login', role='admin') }}" class="demo-role-card card-admin" style="text-decoration: none; color: inherit;" title="Sign in as Admin">
+            <div class="demo-card-top">
+                <span class="demo-user-badge badge-role-admin">Admin</span>
+            </div>
+            <div>
+                <div class="demo-user-name">Security Operations</div>
+                <div class="demo-user-desc">Campus-wide inventory control, audit logs &amp; database command</div>
+            </div>
+            <span class="demo-action-btn">Launch Admin Console &rarr;</span>
+        </a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

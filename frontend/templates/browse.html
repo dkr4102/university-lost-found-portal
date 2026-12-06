@@ -6,14 +6,14 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">Available Found Items</h1>
-        <p class="page-subtitle">Recently recovered campus belongings stored at the Lost & Found desk.</p>
+        <p class="page-subtitle">{% if is_admin %}Recently recovered campus belongings stored at the Lost &amp; Found desk.{% else %}Found items reported under your personal account.{% endif %}</p>
     </div>
     <a href="{{ url_for('routes.report') }}" class="btn btn-primary">
         <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="12" y1="5" x2="12" y2="19"/>
             <line x1="5" y1="12" x2="19" y2="12"/>
         </svg>
-        Report Lost Item
+        {% if is_admin %}Register Found Item{% else %}Report Lost Item{% endif %}
     </a>
 </div>
 
@@ -24,7 +24,7 @@
                 <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
             </svg>
-            <h2 class="card-title">Campus Recovered Items</h2>
+            <h2 class="card-title">{% if is_admin %}Campus Recovered Items{% else %}My Reported Found Items{% endif %}</h2>
         </div>
         <span class="badge badge-neutral">{{ items|length }} Items Available</span>
     </div>
@@ -71,7 +71,13 @@
                     {% endfor %}
                 {% else %}
                     <tr>
-                        <td colspan="7" class="table-empty">No found items currently in the department.</td>
+                        <td colspan="7" class="table-empty">
+                            {% if is_admin %}
+                                No found items currently in the department.
+                            {% else %}
+                                No found items reported by your account.
+                            {% endif %}
+                        </td>
                     </tr>
                 {% endif %}
             </tbody>

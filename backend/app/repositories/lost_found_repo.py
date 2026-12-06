@@ -16,10 +16,10 @@ class LostFoundRepository:
     # -------------------------------------------------------------------------
     @staticmethod
     def get_available_found_items() -> List[Dict[str, Any]]:
-        """SELECT: Returns all available found items for browsing."""
+        """SELECT: Returns all available found items for admin/system browsing."""
         with get_db_connection() as conn:
             rows = conn.execute("""
-                SELECT found_item_id, item_name, description, found_location, found_date, status, created_at
+                SELECT found_item_id, user_id, item_name, description, found_location, found_date, status, created_at
                 FROM found_items
                 WHERE status = 'AVAILABLE'
                 ORDER BY found_item_id DESC;
@@ -27,14 +27,37 @@ class LostFoundRepository:
             return [dict(row) for row in rows]
 
     @staticmethod
+    def get_available_found_items_by_user(user_id: int) -> List[Dict[str, Any]]:
+        """SELECT: Returns available found items reported strictly by a specific user."""
+        with get_db_connection() as conn:
+            rows = conn.execute("""
+                SELECT found_item_id, user_id, item_name, description, found_location, found_date, status, created_at
+                FROM found_items
+                WHERE status = 'AVAILABLE' AND user_id = ?
+                ORDER BY found_item_id DESC;
+            """, (user_id,)).fetchall()
+            return [dict(row) for row in rows]
+
+    @staticmethod
     def get_found_item_by_id(found_item_id: int) -> Optional[Dict[str, Any]]:
         """SELECT: Returns a single found item record by ID."""
         with get_db_connection() as conn:
             row = conn.execute("""
-                SELECT found_item_id, item_name, description, found_location, found_date, status, created_at
+                SELECT found_item_id, user_id, item_name, description, found_location, found_date, status, created_at
                 FROM found_items
                 WHERE found_item_id = ?;
             """, (found_item_id,)).fetchone()
+            return dict(row) if row else None
+
+    @staticmethod
+    def get_found_item_by_user_and_id(user_id: int, found_item_id: int) -> Optional[Dict[str, Any]]:
+        """SELECT: Row-level security query returning a found item strictly if owned by user_id."""
+        with get_db_connection() as conn:
+            row = conn.execute("""
+                SELECT found_item_id, user_id, item_name, description, found_location, found_date, status, created_at
+                FROM found_items
+                WHERE found_item_id = ? AND user_id = ?;
+            """, (found_item_id, user_id)).fetchone()
             return dict(row) if row else None
 
     @staticmethod
@@ -58,6 +81,17 @@ class LostFoundRepository:
                 FROM lost_items
                 WHERE lost_item_id = ?;
             """, (lost_item_id,)).fetchone()
+            return dict(row) if row else None
+
+    @staticmethod
+    def get_lost_item_by_user_and_id(user_id: int, lost_item_id: int) -> Optional[Dict[str, Any]]:
+        """SELECT: Row-level security query returning a lost item record strictly if owned by user_id."""
+        with get_db_connection() as conn:
+            row = conn.execute("""
+                SELECT lost_item_id, user_id, item_name, category, description, lost_location, lost_date, status, created_at
+                FROM lost_items
+                WHERE lost_item_id = ? AND user_id = ?;
+            """, (lost_item_id, user_id)).fetchone()
             return dict(row) if row else None
 
     @staticmethod
@@ -111,14 +145,67 @@ class LostFoundRepository:
 
     @staticmethod
     def get_user_by_id(user_id: int) -> Optional[Dict[str, Any]]:
-        """SELECT: Returns user record by ID."""
+        """SELECT: Returns user record by ID (excluding password_hash)."""
         with get_db_connection() as conn:
-            row = conn.execute("SELECT * FROM users WHERE user_id = ?;", (user_id,)).fetchone()
+            row = conn.execute(
+                "SELECT user_id, name, email, role, created_at FROM users WHERE user_id = ?;",
+                (user_id,),
+            ).fetchone()
+            return dict(row) if row else None
+
+    @staticmethod
+    def get_user_by_email(email: str) -> Optional[Dict[str, Any]]:
+        """SELECT: Returns full user record including password_hash by email (case-insensitive)."""
+        with get_db_connection() as conn:
+            row = conn.execute("""
+                SELECT user_id, name, email, password_hash, role, created_at
+                FROM users
+                WHERE LOWER(email) = LOWER(?);
+            """, (email,)).fetchone()
+            return dict(row) if row else None
+
+    @staticmethod
+    def get_first_admin_user() -> Optional[Dict[str, Any]]:
+        """SELECT: Returns the primary admin user record."""
+        with get_db_connection() as conn:
+            row = conn.execute("""
+                SELECT user_id, name, email, role, created_at
+                FROM users
+                WHERE role = 'admin'
+                ORDER BY user_id ASC
+                LIMIT 1;
+            """).fetchone()
             return dict(row) if row else None
 
     # -------------------------------------------------------------------------
     # INSERT Queries
     # -------------------------------------------------------------------------
+    @staticmethod
+    def insert_user(name: str, email: str, password_hash: str, role: str = "student") -> int:
+        """
+        INSERT: Creates a new registered user account in SQLite.
+        """
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO users (name, email, password_hash, role)
+                VALUES (?, ?, ?, ?);
+            """, (name, email, password_hash, role))
+            return cursor.lastrowid
+    @staticmethod
+    def insert_found_item(user_id: int, item_name: str, description: str,
+                          found_location: str, found_date: str, status: str = "AVAILABLE") -> int:
+        """
+        INSERT: Adds a new found item bound to user_id.
+        """
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                INSERT INTO found_items (user_id, item_name, description, found_location, found_date, status)
+                VALUES (?, ?, ?, ?, ?, ?);
+            """, (user_id, item_name, description, found_location, found_date, status))
+            return cursor.lastrowid
+
     @staticmethod
     def insert_lost_item(user_id: int, item_name: str, category: str, 
                          description: str, lost_location: str, lost_date: str) -> int:
@@ -198,7 +285,7 @@ class LostFoundRepository:
         """SELECT: Returns all found items (all statuses) for dashboard auditing."""
         with get_db_connection() as conn:
             rows = conn.execute("""
-                SELECT found_item_id, item_name, description, found_location, found_date, status, created_at
+                SELECT found_item_id, user_id, item_name, description, found_location, found_date, status, created_at
                 FROM found_items
                 ORDER BY found_item_id DESC;
             """).fetchall()
@@ -214,13 +301,154 @@ class LostFoundRepository:
                     u.name,
                     u.email,
                     u.role,
+                    u.created_at,
                     COUNT(l.lost_item_id) AS total_reports
                 FROM users u
                 LEFT JOIN lost_items l ON u.user_id = l.user_id
-                GROUP BY u.user_id, u.name, u.email, u.role
+                GROUP BY u.user_id, u.name, u.email, u.role, u.created_at
                 ORDER BY u.user_id ASC;
             """).fetchall()
             return [dict(row) for row in rows]
+
+    @staticmethod
+    def get_single_user_with_stats(user_id: int) -> List[Dict[str, Any]]:
+        """SELECT: Returns only the specified user's own account stats."""
+        with get_db_connection() as conn:
+            rows = conn.execute("""
+                SELECT 
+                    u.user_id,
+                    u.name,
+                    u.email,
+                    u.role,
+                    u.created_at,
+                    COUNT(l.lost_item_id) AS total_reports
+                FROM users u
+                LEFT JOIN lost_items l ON u.user_id = l.user_id
+                WHERE u.user_id = ?
+                GROUP BY u.user_id, u.name, u.email, u.role, u.created_at;
+            """, (user_id,)).fetchall()
+            return [dict(row) for row in rows]
+
+    @staticmethod
+    def get_user_lost_reports_with_user(user_id: int) -> List[Dict[str, Any]]:
+        """JOIN Query: Returns ONLY the specified user's lost item reports."""
+        with get_db_connection() as conn:
+            rows = conn.execute("""
+                SELECT 
+                    l.lost_item_id,
+                    l.item_name,
+                    l.category,
+                    l.description,
+                    l.lost_location,
+                    l.lost_date,
+                    l.status,
+                    l.created_at,
+                    u.user_id,
+                    u.name AS student_name,
+                    u.email AS student_email,
+                    u.role AS user_role
+                FROM lost_items l
+                JOIN users u ON l.user_id = u.user_id
+                WHERE l.user_id = ?
+                ORDER BY l.lost_item_id DESC;
+            """, (user_id,)).fetchall()
+            return [dict(row) for row in rows]
+
+    @staticmethod
+    def get_user_notifications_with_user(user_id: int) -> List[Dict[str, Any]]:
+        """SELECT: Returns ONLY the specified user's notifications joined with their info."""
+        with get_db_connection() as conn:
+            rows = conn.execute("""
+                SELECT 
+                    n.notification_id,
+                    n.user_id,
+                    u.name AS user_name,
+                    u.email AS user_email,
+                    n.message,
+                    n.is_read,
+                    n.created_at
+                FROM notifications n
+                JOIN users u ON n.user_id = u.user_id
+                WHERE n.user_id = ?
+                ORDER BY n.notification_id DESC;
+            """, (user_id,)).fetchall()
+            return [dict(row) for row in rows]
+
+    @staticmethod
+    def get_user_dashboard_aggregates(user_id: int) -> Dict[str, Any]:
+        """SELECT Aggregates: Calculates KPI metrics strictly scoped to a single user's own data."""
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+
+            total_lost = cursor.execute(
+                "SELECT COUNT(*) FROM lost_items WHERE user_id = ?;", (user_id,)
+            ).fetchone()[0]
+            lost_searching = cursor.execute(
+                "SELECT COUNT(*) FROM lost_items WHERE user_id = ? AND status = 'SEARCHING';", (user_id,)
+            ).fetchone()[0]
+            lost_found = cursor.execute(
+                "SELECT COUNT(*) FROM lost_items WHERE user_id = ? AND status = 'FOUND';", (user_id,)
+            ).fetchone()[0]
+            lost_collected = cursor.execute(
+                "SELECT COUNT(*) FROM lost_items WHERE user_id = ? AND status = 'COLLECTED';", (user_id,)
+            ).fetchone()[0]
+
+            # Public campus found items catalog counts
+            total_found = cursor.execute("SELECT COUNT(*) FROM found_items;").fetchone()[0]
+            found_available = cursor.execute("SELECT COUNT(*) FROM found_items WHERE status = 'AVAILABLE';").fetchone()[0]
+            found_claimed = cursor.execute("SELECT COUNT(*) FROM found_items WHERE status = 'CLAIMED';").fetchone()[0]
+            found_disposed = cursor.execute("SELECT COUNT(*) FROM found_items WHERE status = 'DISPOSED';").fetchone()[0]
+
+            # User's own notifications
+            total_notifications = cursor.execute(
+                "SELECT COUNT(*) FROM notifications WHERE user_id = ?;", (user_id,)
+            ).fetchone()[0]
+            unread_notifications = cursor.execute(
+                "SELECT COUNT(*) FROM notifications WHERE user_id = ? AND is_read = 0;", (user_id,)
+            ).fetchone()[0]
+
+            cat_rows = cursor.execute("""
+                SELECT category, COUNT(*) as count
+                FROM lost_items
+                WHERE user_id = ?
+                GROUP BY category
+                ORDER BY count DESC;
+            """, (user_id,)).fetchall()
+            category_distribution = [{"category": r["category"] or "General", "count": r["count"]} for r in cat_rows]
+
+            loc_rows = cursor.execute("""
+                SELECT lost_location AS location, COUNT(*) as count
+                FROM lost_items
+                WHERE user_id = ? AND lost_location IS NOT NULL AND lost_location != ''
+                GROUP BY lost_location
+                ORDER BY count DESC
+                LIMIT 6;
+            """, (user_id,)).fetchall()
+            location_hotspots = [{"location": r["location"], "count": r["count"]} for r in loc_rows]
+
+            resolved_lost = lost_found + lost_collected
+            recovery_rate = round((resolved_lost / total_lost * 100), 1) if total_lost > 0 else 0.0
+
+            return {
+                "total_lost": total_lost,
+                "lost_searching": lost_searching,
+                "lost_found": lost_found,
+                "lost_collected": lost_collected,
+                "total_found": total_found,
+                "found_available": found_available,
+                "found_claimed": found_claimed,
+                "found_disposed": found_disposed,
+                "total_users": 1,
+                "student_count": 0,
+                "faculty_count": 0,
+                "admin_count": 0,
+                "total_notifications": total_notifications,
+                "unread_notifications": unread_notifications,
+                "resolved_lost": resolved_lost,
+                "recovery_rate": recovery_rate,
+                "category_distribution": category_distribution,
+                "location_hotspots": location_hotspots
+            }
 
     @staticmethod
     def get_all_notifications_with_users() -> List[Dict[str, Any]]:

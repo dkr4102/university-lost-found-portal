@@ -19,7 +19,9 @@ CREATE TABLE users (
     user_id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    role TEXT NOT NULL CHECK(role IN ('student', 'faculty', 'admin'))
+    password_hash TEXT NOT NULL DEFAULT '',
+    role TEXT NOT NULL CHECK(role IN ('student', 'faculty', 'admin')),
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 2. Lost Items Table
@@ -39,12 +41,14 @@ CREATE TABLE lost_items (
 -- 3. Found Items Table
 CREATE TABLE found_items (
     found_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
     item_name TEXT NOT NULL,
     description TEXT,
     found_location TEXT,
     found_date TEXT,
     status TEXT DEFAULT 'AVAILABLE' CHECK(status IN ('AVAILABLE', 'CLAIMED', 'DISPOSED')),
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(user_id) ON DELETE SET NULL
 );
 
 -- 4. Notifications Table
@@ -58,6 +62,8 @@ CREATE TABLE notifications (
 );
 
 -- Physical Indexes (Internal Level performance tuning)
+CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 CREATE INDEX IF NOT EXISTS idx_lost_items_user ON lost_items(user_id);
 CREATE INDEX IF NOT EXISTS idx_lost_items_status ON lost_items(status);
+CREATE INDEX IF NOT EXISTS idx_found_items_user ON found_items(user_id);
 CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id);

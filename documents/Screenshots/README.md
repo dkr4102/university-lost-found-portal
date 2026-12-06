@@ -2,7 +2,14 @@
 
 This directory is designated for storing demonstration screenshots, UI captures, and DB Browser verification images.
 
-## Recommended Screenshots to Include
+## Included Portal Screenshots
+- `dashboard.png`: Executive Operations & DBMS Analytics Dashboard capture.
+- `img_dashboard.png`: Live Master Operations Dashboard (Chart.js metrics, KPI counters, telemetry).
+- `img_browse.png`: Browse Found Items catalog view.
+- `img_report.png`: Report Lost Item submission view.
+- `img_admin_login.png`: Department Admin Login Portal view.
+
+## Recommended DB Browser Walkthrough Captures
 1. `01_browse_found_items.png`: Live Browse Items page showing available recovered campus items.
 2. `02_report_lost_item.png`: Report Lost Item form submission (`DBMS Book`).
 3. `03_my_reports_searching.png`: My Reports table with `SEARCHING` status badge.

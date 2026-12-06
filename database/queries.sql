@@ -121,3 +121,35 @@ SELECT
 FROM notifications
 WHERE user_id = 1
 ORDER BY notification_id DESC;
+
+
+-- ----------------------------------------------------------------------------
+-- 9. SELECT: Row-Level Security Query for Single Report Access
+-- Enforces that a non-admin user can ONLY access their own report record
+-- ----------------------------------------------------------------------------
+SELECT 
+    lost_item_id,
+    user_id,
+    item_name,
+    category,
+    description,
+    lost_location,
+    lost_date,
+    status,
+    created_at
+FROM lost_items
+WHERE lost_item_id = 1 AND user_id = 1;
+
+
+-- ----------------------------------------------------------------------------
+-- 10. SELECT Aggregates: User-Specific Dashboard Metrics
+-- Calculates KPI stats strictly bound to a single user's own data
+-- ----------------------------------------------------------------------------
+SELECT 
+    COUNT(*) AS total_lost,
+    SUM(CASE WHEN status = 'SEARCHING' THEN 1 ELSE 0 END) AS lost_searching,
+    SUM(CASE WHEN status = 'FOUND' THEN 1 ELSE 0 END) AS lost_found,
+    SUM(CASE WHEN status = 'COLLECTED' THEN 1 ELSE 0 END) AS lost_collected
+FROM lost_items
+WHERE user_id = 1;
+

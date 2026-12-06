@@ -1,128 +1,112 @@
-# University Lost & Found Department &mdash; DBMS Academic Project
+# University Lost & Found Department — DBMS Academic Project
 
-A clean, compact, full-stack academic DBMS project demonstrating **Three-Level Architecture**, **Layer Isolation / Data Independence**, and **SQLite Database Operations** using Python Flask and modern HTML/CSS.
-
----
-
-## Technology Stack
-
-- **Frontend**: HTML5, CSS3, JavaScript (Minimalist, Responsive Full-Screen Layout)
-- **Backend**: Python 3, Flask
-- **Database**: SQLite 3 (`database/lost_and_found.db`)
-- **Inspection Tool**: DB Browser for SQLite
+A full-stack academic Database Management Systems (DBMS) web application built with **Python Flask** and **SQLite 3**, implementing **ANSI/SPARC Three-Level Architecture**, **Three-Layer Code Separation**, and strict **Role-Based Access Control (RBAC)** with a **White Transparent Glassmorphism UI**.
 
 ---
 
-## Project Structure
+## Tech Stack
 
-```
-University-Lost-and-Found/
-│
-├── frontend/                     # User Interface & presentation files
-│   ├── templates/                # HTML Jinja templates (base, browse, report, etc.)
-│   ├── static/                   # Static assets (css/style.css, js, images)
-│   └── README.md
-│
-├── backend/                      # Python Flask application & business logic
+- **Frontend:** HTML5, CSS3 (Transparent White Glassmorphism + muted looping video background on auth pages), Vanilla JavaScript, Chart.js
+- **Backend:** Python 3, Flask (`werkzeug.security` password hashing, session authentication, REST & HTML controllers)
+- **Database:** SQLite 3 (`database/lost_and_found.db`) with `PRAGMA foreign_keys = ON` and Write-Ahead Logging (`WAL` mode)
+
+---
+
+## Project Architecture & Structure
+
+Strict separation across presentation, business logic, data access, and physical storage:
+
+```text
+Lost and Found/
+├── frontend/
+│   ├── templates/            # Jinja2 HTML views (landing, login, register, dashboard, browse, report, my_reports, notifications, admin)
+│   ├── static/               # CSS (style.css), JS (chart.min.js), auth video (video/bg.mp4)
+│   └── static_preview/       # Standalone static HTML snapshots
+├── backend/
 │   ├── app/
-│   │   ├── routes/               # HTTP Request handlers & routing (Zero SQL)
-│   │   ├── services/             # Business logic & notification workflows
-│   │   ├── repositories/         # Data Access Layer (All SQL operations)
-│   │   ├── models/               # Conceptual entity models
-│   │   └── utils/                # SQLite connection manager & DB bootstrap
-│   ├── config.py                 # Centralized path & app configuration
-│   ├── main.py                   # Backend entry point
-│   ├── requirements.txt          # Python dependencies
-│   └── README.md
-│
-├── database/                     # SQLite Database & SQL scripts
-│   ├── lost_and_found.db         # Physical SQLite database file
-│   ├── schema.sql                # Table definitions, PK/FK constraints & indexes
-│   ├── seed.sql                  # Initial demonstration seed data
-│   └── queries.sql               # Reference SQL queries (INSERT, SELECT, UPDATE, JOIN)
-│
-├── documents/                    # Academic Documentation
-│   ├── README.md
-│   ├── ER_Diagram/               # Entity-Relationship diagram & cardinality
-│   ├── Architecture/             # 3-Level Architecture & Data Independence docs
-│   ├── SQL/                      # SQL operation reference & explanations
-│   └── Screenshots/              # UI walkthrough & DB Browser captures
-│
-├── main.py                       # Root launcher
-├── requirements.txt              # Root requirements file
-└── README.md
+│   │   ├── routes/           # HTTP & JSON endpoints (Zero SQL)
+│   │   ├── services/         # Business logic, role authorization & notification workflows
+│   │   ├── repositories/     # Parameterized SQLite queries (INSERT, SELECT, UPDATE, DELETE, JOIN)
+│   │   ├── models/           # Entity dataclasses
+│   │   └── utils/            # SQLite connection manager, schema bootstrap & metadata introspection
+│   ├── tests/                # Security, auth & workflow test suites
+│   ├── config.py             # Centralized paths & Flask settings
+│   ├── main.py               # Backend application factory & runner
+│   └── wsgi.py               # WSGI entry point
+├── database/
+│   ├── lost_and_found.db     # Physical SQLite database file
+│   ├── schema.sql            # DDL: Tables, PK/FK constraints, CHECK constraints & indexes
+│   ├── seed.sql              # Initial demo accounts, items & notifications
+│   └── queries.sql           # Reference SQL queries
+├── documents/                # ER Diagram, 3-Level Architecture docs, SQL reference, Report & Screenshots
+├── main.py                   # Root application launcher
+├── requirements.txt          # Python dependencies
+├── Procfile                  # Production start command (gunicorn main:app)
+└── render.yaml               # Render cloud deployment blueprint
 ```
 
 ---
 
-## Features & Master Operations Dashboard
+## Database Schema (`database/schema.sql`)
 
-The system includes a dedicated **Master Operations & DBMS Analytics Dashboard** (`/` or `/dashboard`):
+| Table | Primary Key | Key Columns & Constraints | Foreign Keys |
+| :--- | :--- | :--- | :--- |
+| **`users`** | `user_id` | `name`, `email` (`UNIQUE`), `password_hash`, `role` (`student`, `faculty`, `admin`), `created_at` | — |
+| **`lost_items`** | `lost_item_id` | `item_name`, `category`, `description`, `lost_location`, `lost_date`, `status` (`SEARCHING`, `FOUND`, `COLLECTED`) | `user_id` → `users(user_id)` (`ON DELETE CASCADE`) |
+| **`found_items`** | `found_item_id` | `item_name`, `description`, `found_location`, `found_date`, `status` (`AVAILABLE`, `CLAIMED`, `DISPOSED`) | `user_id` → `users(user_id)` (`ON DELETE SET NULL`) |
+| **`notifications`** | `notification_id` | `message`, `is_read` (`0` or `1`), `created_at` | `user_id` → `users(user_id)` (`ON DELETE CASCADE`) |
 
-- **4 Key Performance Indicator (KPI) Cards**:
-  - Total Lost Reports with status breakdown (`SEARCHING`, `FOUND`, `COLLECTED`)
-  - Found Items Inventory (`AVAILABLE`, `CLAIMED`, `DISPOSED`)
-  - Recovery / Resolution Rate percentage gauge
-  - Community Metrics (Students, Faculty, Admins) & notification logs
-- **Visual Analytics**:
-  - Item category distribution progress bars
-  - Campus activity hotspot rankings
-- **Multi-Tab Detailed Data Explorer**:
-  - **Lost Items Registry**: Complete details with student details, location, status, and timestamps
-  - **Found Items Inventory**: Full catalog of turned-in items with quick removal/management actions
-  - **Registered Users & Roles**: Complete directory of students, faculty, and administrators
-  - **Notification History**: Audit trail of system messages and student alerts
-  - **Physical DBMS Architecture**: Live SQLite telemetry (`lost_and_found.db`, file size, page size, page count, WAL journal mode, and raw table schemas with row counts)
-- **Instant Live Search**: Real-time client-side filter across all records and tables without page reloads.
+**Secondary Indexes:** `idx_users_email`, `idx_lost_items_user`, `idx_lost_items_status`, `idx_found_items_user`, `idx_notifications_user`.
+
+---
+
+## Role-Based Features & Security
+
+| Capability | Student & Faculty | Admin |
+| :--- | :--- | :--- |
+| **Item Reporting (`/report`)** | Submit personal lost-item reports (`Report Lost Item`, auto-bound to session `user_id`) | Strictly **Register Found Item** only (`Report Lost Item` removed for Admin) |
+| **My Reports & Notifications** | Strictly isolated to own account (`WHERE user_id = ?`) | No personal `My Reports`; views & resolves all campus reports in **Admin Console** (`/admin`) |
+| **Browse Items (`/browse`)** | Sees/manages only items reported under own account | Sees & manages all campus found items |
+| **Dashboard (`/dashboard`)** | Personal KPIs, analytics charts, own lost reports & notifications | Campus-wide KPIs, users directory, found inventory & **Physical DBMS Architecture** (SQLite WAL stats & live table DDL) |
+| **Security Enforcement** | Blocks URL/API parameter tampering (`?user_id=`) and unauthorized found-item submissions/deletions with `401` / `403` | Full authenticated administrative control (`/admin/login`, `/admin/mark-found/<id>`) |
 
 ---
 
 ## Quick Start
 
 ### 1. Install Dependencies
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
 ### 2. Run the Application
-```bash
+```powershell
 python main.py
 ```
-*Alternatively, you can run:*
-```bash
-python backend/main.py
+Open **`http://127.0.0.1:5000`** in your browser.
+
+### 3. Demo Accounts (Seeded in `database/seed.sql`)
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Student** | `rahul@university.edu` | `student@123` |
+| **Faculty** | `rjenkins@university.edu` | `student@123` |
+| **Admin** | `admin@university.edu` | `admin@123` |
+
+---
+
+## Automated Verification Tests
+
+Run the full integration and role-isolation test suite from the project root:
+
+```powershell
+python backend/tests/test_user_isolation_security.py
+python backend/tests/test_auth_flow.py
+python backend/tests/test_demo_flow.py
 ```
 
-### 3. Open in Browser
-Open: **`http://127.0.0.1:5000`**
-
 ---
 
-## Database Inspection with DB Browser for SQLite
+## Database Inspection & Cloud Deployment
 
-1. Open **DB Browser for SQLite**.
-2. Open database file: `database/lost_and_found.db`.
-3. Under **Database Structure**, view tables: `users`, `lost_items`, `found_items`, `notifications`.
-4. Under **Browse Data**, inspect live records.
-5. Under **Execute SQL**, execute queries from `database/queries.sql`.
-
----
-
-## 🚀 Cloud Deployment
-
-### Deploy on Render (Free & Recommended)
-1. Sign up/Log in at [render.com](https://render.com).
-2. Click **New +** &rarr; **Web Service**.
-3. Connect your GitHub repository: `https://github.com/rathodharsh1809-rgb/university-lost-found-dbms`.
-4. Render will automatically detect `render.yaml` or use the following settings:
-   - **Environment**: `Python 3`
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `gunicorn main:app`
-5. Click **Deploy Web Service**.
-
-### Deploy on Railway
-1. Go to [railway.app](https://railway.app).
-2. Click **New Project** &rarr; **Deploy from GitHub repo**.
-3. Select `rathodharsh1809-rgb/university-lost-found-dbms`.
-4. Railway automatically detects `Procfile` / `requirements.txt` and deploys instantly.
-
+- **DB Browser for SQLite:** Open `database/lost_and_found.db` to inspect live tables, constraints, and execute reference queries from `database/queries.sql`.
+- **Cloud Deployment (Render / Railway):** Configured via `render.yaml` and `Procfile` (`gunicorn main:app` with `pip install -r requirements.txt`).

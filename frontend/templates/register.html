@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Register Account | University Lost & Found{% endblock %}
+
+{% block body_class %}auth-video-page{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block background_media %}
+    {% include "_auth_video_bg.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="card login-card register-card auth-glass-box">
+        <div class="auth-box-topbar">
+            <span class="auth-portal-tag">
+                <span class="auth-tag-dot"></span>
+                UNIVERSITY PORTAL
+            </span>
+            <a href="{{ url_for('routes.landing') }}" class="auth-home-pill" title="Return to Home">
+                <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Home
+            </a>
+        </div>
+
+        <div class="login-header">
+            <div class="login-symbol">
+                <svg class="svg-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="8.5" cy="7" r="4"/>
+                    <line x1="20" y1="8" x2="20" y2="14"/>
+                    <line x1="23" y1="11" x2="17" y2="11"/>
+                </svg>
+            </div>
+            <h1 class="login-title">Create University Account</h1>
+            <p class="login-subtitle">Register to submit lost item reports and receive instant recovery alerts.</p>
+        </div>
+
+        <form action="{{ url_for('routes.register') }}" method="POST" class="styled-form">
+            <div class="form-row">
+                <div class="form-group col-half">
+                    <label for="name" class="form-label">Full Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" class="form-control" value="{{ name or '' }}" placeholder="e.g. Priya Sharma" minlength="2" required autofocus>
+                </div>
+
+                <div class="form-group col-half">
+                    <label for="role" class="form-label">Campus Role <span class="required">*</span></label>
+                    <select id="role" name="role" class="form-control" required>
+                        <option value="student" {% if role != 'faculty' %}selected{% endif %}>Student</option>
+                        <option value="faculty" {% if role == 'faculty' %}selected{% endif %}>Faculty</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">University Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" value="{{ email or '' }}" placeholder="e.g. priya@university.edu" required>
+                <span class="form-hint">Used to sign in and receive item alerts.</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-half">
+                    <label for="password" class="form-label">Password <span class="required">*</span></label>
+                    <div class="password-input-group">
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Min 6 chars" minlength="6" required>
+                        <button type="button" class="btn-toggle-password" data-toggle-target="password" title="Toggle password visibility">
+                            <svg class="svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group col-half">
+                    <label for="confirm_password" class="form-label">Confirm Password <span class="required">*</span></label>
+                    <div class="password-input-group">
+                        <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Re-enter password" minlength="6" required>
+                        <button type="button" class="btn-toggle-password" data-toggle-target="confirm_password" title="Toggle password visibility">
+                            <svg class="svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions login-actions">
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="8.5" cy="7" r="4"/>
+                        <line x1="20" y1="8" x2="20" y2="14"/>
+                        <line x1="23" y1="11" x2="17" y2="11"/>
+                    </svg>
+                    Create Account
+                </button>
+            </div>
+        </form>
+
+        <div class="auth-footer-link">
+            <span>Already have an account?</span>
+            <a href="{{ url_for('routes.login') }}">Sign In</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

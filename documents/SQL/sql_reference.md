@@ -116,3 +116,26 @@ WHERE lost_item_id = 1;
 INSERT INTO notifications (user_id, message, is_read)
 VALUES (1, 'Your DBMS Book has been found. Please visit the Lost & Found Department.', 0);
 ```
+
+### F. Row-Level Security Single-Item Query (User-Specific Access)
+```sql
+-- Ensures only the owning user can retrieve private report details
+SELECT 
+    lost_item_id, user_id, item_name, category, description,
+    lost_location, lost_date, status, created_at
+FROM lost_items
+WHERE lost_item_id = 1 AND user_id = 1;
+```
+
+### G. User-Scoped Dashboard Aggregates
+```sql
+-- Computes personal KPI metrics strictly for authenticated user
+SELECT 
+    COUNT(*) AS total_lost,
+    SUM(CASE WHEN status = 'SEARCHING' THEN 1 ELSE 0 END) AS lost_searching,
+    SUM(CASE WHEN status = 'FOUND' THEN 1 ELSE 0 END) AS lost_found,
+    SUM(CASE WHEN status = 'COLLECTED' THEN 1 ELSE 0 END) AS lost_collected
+FROM lost_items
+WHERE user_id = 1;
+```
+

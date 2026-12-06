@@ -4,22 +4,23 @@
 -- ============================================================================
 
 -- 1. Demo Users (Students, Faculty, and Admin)
-INSERT INTO users (user_id, name, email, role) VALUES
-(1, 'Rahul Verma', 'rahul@university.edu', 'student'),
-(2, 'Lost & Found Department', 'admin@university.edu', 'admin'),
-(3, 'Prof. Robert Jenkins', 'rjenkins@university.edu', 'faculty'),
-(4, 'Sarah Chen', 'schen@university.edu', 'student'),
-(5, 'Marcus Taylor', 'mtaylor@university.edu', 'student');
+-- Demo passwords: 'student@123' for students/faculty, 'admin@123' for admin
+INSERT INTO users (user_id, name, email, password_hash, role) VALUES
+(1, 'Rahul Verma', 'rahul@university.edu', 'scrypt:32768:8:1$n0PhipWQ3xsXQHKP$9eead8052aea1415574ad4c736e97e244c970cf86635f03f23a4c71e4d0d1fce4eca2c146c5683c87eb913af6456aaedff5fea470daad45ed9861893d3879e31', 'student'),
+(2, 'Lost & Found Department', 'admin@university.edu', 'scrypt:32768:8:1$NmFL0UZCSaxTS2zL$b19e6d5d4f242aa0dd26e7afaca4a477b68d03afdc03412c57122c336ab32565f37362c933f318b6ff6fe0d85c332788a5efe531899a9f56de982bdd49acf15b', 'admin'),
+(3, 'Prof. Robert Jenkins', 'rjenkins@university.edu', 'scrypt:32768:8:1$n0PhipWQ3xsXQHKP$9eead8052aea1415574ad4c736e97e244c970cf86635f03f23a4c71e4d0d1fce4eca2c146c5683c87eb913af6456aaedff5fea470daad45ed9861893d3879e31', 'faculty'),
+(4, 'Sarah Chen', 'schen@university.edu', 'scrypt:32768:8:1$n0PhipWQ3xsXQHKP$9eead8052aea1415574ad4c736e97e244c970cf86635f03f23a4c71e4d0d1fce4eca2c146c5683c87eb913af6456aaedff5fea470daad45ed9861893d3879e31', 'student'),
+(5, 'Marcus Taylor', 'mtaylor@university.edu', 'scrypt:32768:8:1$n0PhipWQ3xsXQHKP$9eead8052aea1415574ad4c736e97e244c970cf86635f03f23a4c71e4d0d1fce4eca2c146c5683c87eb913af6456aaedff5fea470daad45ed9861893d3879e31', 'student');
 
 -- 2. Demo Found Items (Turned in to department)
-INSERT INTO found_items (found_item_id, item_name, description, found_location, found_date, status) VALUES
-(1, 'Scientific Calculator TI-84 Plus', 'Blue casing with student name sticker on reverse', 'Math Block Hall 2', '24-08-2026', 'AVAILABLE'),
-(2, 'Water Bottle Hydro Flask', 'Matte black 32oz insulated stainless bottle', 'Sports Gymnasium', '23-08-2026', 'AVAILABLE'),
-(3, 'Silver Wrist Watch Seiko', 'Metal link strap analog watch found near cafeteria counter', 'Student Center', '22-08-2026', 'AVAILABLE'),
-(4, 'Black Leather Wallet', 'Contains campus transit card and student discount pass', 'Student Dining Hall', '23-08-2026', 'AVAILABLE'),
-(5, 'Sony Wireless Headphones WH-1000XM4', 'Silver noise-cancelling headphones in zip case', 'Central Library Room 302', '24-08-2026', 'AVAILABLE'),
-(6, 'Blue Spiral Notebook', 'Data Structures & Algorithms lecture notes and sketches', 'Computer Science Lab 4', '25-08-2026', 'CLAIMED'),
-(7, 'Hydro Flask Travel Mug 16oz', 'Olive green commuter mug with sip lid', 'Auditorium North Wing', '21-08-2026', 'AVAILABLE');
+INSERT INTO found_items (found_item_id, user_id, item_name, description, found_location, found_date, status) VALUES
+(1, 1, 'Scientific Calculator TI-84 Plus', 'Blue casing with student name sticker on reverse', 'Math Block Hall 2', '24-08-2026', 'AVAILABLE'),
+(2, 3, 'Water Bottle Hydro Flask', 'Matte black 32oz insulated stainless bottle', 'Sports Gymnasium', '23-08-2026', 'AVAILABLE'),
+(3, 4, 'Silver Wrist Watch Seiko', 'Metal link strap analog watch found near cafeteria counter', 'Student Center', '22-08-2026', 'AVAILABLE'),
+(4, 5, 'Black Leather Wallet', 'Contains campus transit card and student discount pass', 'Student Dining Hall', '23-08-2026', 'AVAILABLE'),
+(5, 3, 'Sony Wireless Headphones WH-1000XM4', 'Silver noise-cancelling headphones in zip case', 'Central Library Room 302', '24-08-2026', 'AVAILABLE'),
+(6, 1, 'Blue Spiral Notebook', 'Data Structures & Algorithms lecture notes and sketches', 'Computer Science Lab 4', '25-08-2026', 'CLAIMED'),
+(7, 3, 'Hydro Flask Travel Mug 16oz', 'Olive green commuter mug with sip lid', 'Auditorium North Wing', '21-08-2026', 'AVAILABLE');
 
 -- 3. Demo Lost Items (Reported by students & faculty)
 INSERT INTO lost_items (lost_item_id, user_id, item_name, category, description, lost_location, lost_date, status) VALUES

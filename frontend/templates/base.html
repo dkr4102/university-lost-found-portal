@@ -7,15 +7,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='white-glass2') }}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
+    {% block background_media %}{% endblock %}
 
+    {% block navbar %}
     <!-- Minimalist Top Navigation -->
     <header class="navbar">
         <div class="nav-container">
             <div class="nav-brand">
-                <a href="{{ url_for('routes.dashboard') }}" class="brand-link">
+                <a href="{{ url_for('routes.landing') }}" class="brand-link">
                     <span class="brand-symbol">
                         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
@@ -30,6 +32,14 @@
             </div>
 
             <nav class="nav-menu">
+                <a href="{{ url_for('routes.landing') }}" class="nav-item {% if active_page == 'landing' %}active{% endif %}">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    Home
+                </a>
+                {% if is_authenticated %}
                 <a href="{{ url_for('routes.dashboard') }}" class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
                     <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="3" y="3" width="7" height="7"/>
@@ -46,6 +56,16 @@
                     </svg>
                     Browse Items
                 </a>
+                {% if is_admin %}
+                <a href="{{ url_for('routes.report') }}" class="nav-item {% if active_page == 'report' %}active{% endif %}">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    Register Found Item
+                </a>
+                {% else %}
                 <a href="{{ url_for('routes.report') }}" class="nav-item {% if active_page == 'report' %}active{% endif %}">
                     <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="10"/>
@@ -64,6 +84,7 @@
                     </svg>
                     My Reports
                 </a>
+                {% endif %}
                 <a href="{{ url_for('routes.notifications') }}" class="nav-item {% if active_page == 'notifications' %}active{% endif %}">
                     <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -74,25 +95,67 @@
                         <span class="nav-badge">{{ unread_notifications }}</span>
                     {% endif %}
                 </a>
+                {% if is_admin %}
                 <a href="{{ url_for('routes.admin') }}" class="nav-item {% if active_page == 'admin' %}active{% endif %}">
                     <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                     </svg>
                     Admin
                 </a>
+                {% endif %}
+                {% endif %}
             </nav>
 
-            <div class="nav-user">
-                <span class="user-avatar-icon">
-                    <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                        <circle cx="12" cy="7" r="4"/>
-                    </svg>
-                </span>
-                <span class="user-name">{{ current_user_name }}</span>
+            <div class="nav-auth-group">
+                {% if is_authenticated %}
+                    <div class="nav-profile-wrapper" id="navProfileWrapper">
+                        <button type="button"
+                                class="nav-profile-btn"
+                                id="navProfileBtn"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                aria-label="{{ current_user_name }}">
+                            <svg class="svg-profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </button>
+
+                        <!-- Hover Tooltip: Shows user name when cursor hovers over the round icon -->
+                        <div class="nav-profile-tooltip" role="tooltip">
+                            {{ current_user_name }}
+                        </div>
+
+                        <!-- Click Dropdown Menu: Shows profile details and Logout option -->
+                        <div class="nav-profile-dropdown" id="navProfileDropdown" role="menu">
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-name">{{ current_user_name }}</div>
+                                {% if current_user_email %}
+                                    <div class="profile-dropdown-email">{{ current_user_email }}</div>
+                                {% endif %}
+                                {% if current_user_role %}
+                                    <span class="nav-role-pill role-pill-{{ current_user_role|lower }}">{{ current_user_role|upper }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="profile-dropdown-divider"></div>
+                            <a href="{{ url_for('routes.logout') }}" class="profile-dropdown-logout" role="menuitem">
+                                <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{{ url_for('routes.login') }}" class="btn btn-secondary btn-sm {% if active_page == 'login' %}active{% endif %}">Sign In</a>
+                    <a href="{{ url_for('routes.register') }}" class="btn btn-primary btn-sm {% if active_page == 'register' %}active{% endif %}">Register</a>
+                {% endif %}
             </div>
         </div>
     </header>
+    {% endblock %}
 
     <!-- Main Content Area -->
     <main class="main-wrapper">
@@ -127,6 +190,7 @@
         </div>
     </main>
 
+    {% block footer %}
     <!-- Clean Minimal Footer -->
     <footer class="footer">
         <div class="container footer-content">
@@ -139,6 +203,34 @@
             </div>
         </div>
     </footer>
+    {% endblock %}
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.getElementById('navProfileWrapper');
+            const btn = document.getElementById('navProfileBtn');
+            if (!wrapper || !btn) return;
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = wrapper.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrapper.contains(e.target)) {
+                    wrapper.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    wrapper.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
 </body>
 </html>

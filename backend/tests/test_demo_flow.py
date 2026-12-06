@@ -13,7 +13,7 @@ Includes:
 import sys
 import os
 
-PROJECT_ROOT = os.path.abspath(os.path.dirname(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
@@ -35,10 +35,19 @@ def run_tests():
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("""
-            INSERT INTO found_items (item_name, description, found_location, found_date, status)
-            VALUES ('Demo Test Earphones', 'White wired earphones', 'Library 2nd Floor', '25-08-2026', 'AVAILABLE');
+            INSERT INTO found_items (user_id, item_name, description, found_location, found_date, status)
+            VALUES (1, 'Demo Test Earphones', 'White wired earphones', 'Library 2nd Floor', '25-08-2026', 'AVAILABLE');
         """)
         test_item_id = cursor.lastrowid
+
+    # -------------------------------------------------------------------------
+    # 1b. Authenticate as student to access Browse Items
+    # -------------------------------------------------------------------------
+    res_login = client.post('/login', data={
+        'email': 'rahul@university.edu',
+        'password': 'student@123'
+    }, follow_redirects=True)
+    assert res_login.status_code == 200
 
     # -------------------------------------------------------------------------
     # 2. Test Browse Page (Displays item + Remove button)
@@ -117,22 +126,41 @@ def run_tests():
     print('[PASS] 7. Admin workflow (Mark as Found + Automated Notification) executed')
 
     # -------------------------------------------------------------------------
-    # 9. Admin Logout
+    # 9. Admin Logout & Student Re-Login for Dashboard Check
     # -------------------------------------------------------------------------
     res = client.get('/admin/logout', follow_redirects=True)
     assert res.status_code == 200
-    print('[PASS] 8. Admin Logout cleared session and redirected to Browse page')
+    print('[PASS] 8. Admin Logout cleared admin session and redirected to Home page')
+
+    # Verify unauthenticated dashboard access is blocked
+    res_guest = client.get('/dashboard')
+    assert res_guest.status_code == 302
+    assert '/login' in res_guest.location
+
+    # Log back in as student to inspect authenticated dashboard
+    client.post('/login', data={'email': 'rahul@university.edu', 'password': 'student@123'}, follow_redirects=True)
 
     # -------------------------------------------------------------------------
-    # 10. Test Master Dashboard Endpoint & Telemetry
+    # 10. Test Master Dashboard Endpoint & Role-Scoped Telemetry (Authenticated)
     # -------------------------------------------------------------------------
     res_dash = client.get('/dashboard')
     assert res_dash.status_code == 200
     assert b'Master Dashboard' in res_dash.data
-    assert b'TOTAL LOST REPORTS' in res_dash.data
-    assert b'FOUND INVENTORY' in res_dash.data
-    assert b'Physical DBMS Architecture' in res_dash.data
-    print('[PASS] 9. Master Executive Dashboard verified with all telemetry and DBMS specs')
+    assert b'MY LOST REPORTS' in res_dash.data
+    assert b'FOUND INVENTORY' not in res_dash.data
+    assert b'Found Items Inventory' not in res_dash.data
+    assert b'Physical DBMS Architecture' not in res_dash.data
+
+    # Log in as Admin to verify Found Inventory & Physical DBMS Architecture are available to Admin only
+    client.get('/logout', follow_redirects=True)
+    client.post('/login', data={'email': 'admin@university.edu', 'password': 'admin@123'}, follow_redirects=True)
+    res_admin_dash = client.get('/dashboard')
+    assert res_admin_dash.status_code == 200
+    assert b'TOTAL LOST REPORTS' in res_admin_dash.data
+    assert b'FOUND INVENTORY' in res_admin_dash.data
+    assert b'Found Items Inventory' in res_admin_dash.data
+    assert b'Physical DBMS Architecture' in res_admin_dash.data
+    print('[PASS] 9. Role-scoped Dashboard verified (Student hides Found/DBMS; Admin shows all telemetry and DBMS specs)')
 
     # -------------------------------------------------------------------------
     # 11. Clean up test record

@@ -12,6 +12,8 @@ class User:
     name: str
     email: str
     role: str
+    password_hash: str = ""
+    created_at: Optional[str] = None
 
 
 @dataclass
@@ -36,6 +38,7 @@ class FoundItem:
     found_date: Optional[str]
     status: str = "AVAILABLE"
     created_at: Optional[str] = None
+    user_id: Optional[int] = None
 
 
 @dataclass

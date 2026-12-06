@@ -1,59 +1,99 @@
 {% extends "base.html" %}
 
-{% block title %}Report Lost Item | University Lost & Found{% endblock %}
+{% block title %}{% if is_admin %}Register Found Item{% else %}Report Lost Belonging{% endif %} | University Lost & Found{% endblock %}
 
 {% block content %}
 <div class="page-header">
     <div>
-        <h1 class="page-title">Report Lost Item</h1>
-        <p class="page-subtitle">Submit details of an item you have lost.</p>
+        <h1 class="page-title" id="pageTitleText">{% if is_admin %}Turn In / Register Found Item{% else %}Report Lost Belonging{% endif %}</h1>
+        <p class="page-subtitle" id="pageSubtitleText">
+            {% if is_admin %}
+                Catalog an article recovered on campus to store it at the department desk.
+            {% else %}
+                Submit details of an article you misplaced on campus for department matching.
+            {% endif %}
+        </p>
+    </div>
+    <div class="header-actions">
+        <a href="{{ url_for('routes.browse') }}" class="btn btn-secondary btn-sm">
+            <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Browse Found Items
+        </a>
+        {% if is_admin %}
+        <a href="{{ url_for('routes.admin') }}" class="btn btn-secondary btn-sm">
+            <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Admin Console
+        </a>
+        {% else %}
+        <a href="{{ url_for('routes.my_reports') }}" class="btn btn-secondary btn-sm">
+            <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            My Reports
+        </a>
+        {% endif %}
     </div>
 </div>
 
 <div class="form-container">
-    <div class="card form-card">
-        <form action="{{ url_for('routes.report') }}" method="POST" class="styled-form">
+    <div class="card form-card luxury-card">
+        <form action="{{ url_for('routes.report') }}" method="POST" class="styled-form" id="reportForm">
+            <input type="hidden" name="report_type" id="reportTypeInput" value="{% if is_admin %}found{% else %}lost{% endif %}">
             
             <div class="form-group">
-                <label for="item_name" class="form-label">Item Name <span class="required">*</span></label>
-                <input type="text" id="item_name" name="item_name" class="form-control" placeholder="e.g. DBMS Book" required autofocus>
-                <span class="form-hint">Brief title of the lost article.</span>
+                <label for="item_name" class="form-label">Item Title <span class="required">*</span></label>
+                <input type="text" id="item_name" name="item_name" class="form-control" placeholder="e.g. MacBook Air M2 or Scientific Calculator" required autofocus>
+                <span class="form-hint" id="itemNameHint">Provide a clear title for the article.</span>
             </div>
 
-            <div class="form-group">
+            {% if not is_admin %}
+            <div class="form-group" id="categoryGroup">
                 <label for="category" class="form-label">Category</label>
                 <select id="category" name="category" class="form-control">
-                    <option value="Books & Stationery">Books & Stationery</option>
                     <option value="Electronics">Electronics</option>
+                    <option value="Books & Stationery">Books & Stationery</option>
                     <option value="Personal Belongings">Personal Belongings</option>
                     <option value="Documents & IDs">Documents & IDs</option>
                     <option value="Other">Other</option>
                 </select>
+                <span class="form-hint">Item classification helps department staff match records.</span>
             </div>
+            {% endif %}
 
             <div class="form-group">
-                <label for="description" class="form-label">Description</label>
-                <textarea id="description" name="description" class="form-control" rows="3" placeholder="e.g. Blue cover textbook with notes inside."></textarea>
-                <span class="form-hint">Provide identifying features, brand details, or markings.</span>
+                <label for="description" class="form-label">Description &amp; Marks</label>
+                <textarea id="description" name="description" class="form-control" rows="3" placeholder="Identify stickers, case color, unique scratches, brand details, or contents."></textarea>
+                <span class="form-hint">Distinct visual characteristics aid ownership verification.</span>
             </div>
 
             <div class="form-row">
                 <div class="form-group col-half">
-                    <label for="lost_location" class="form-label">Lost Location <span class="required">*</span></label>
-                    <input type="text" id="lost_location" name="lost_location" class="form-control" placeholder="e.g. Computer Lab 3" required>
+                    <label for="lost_location" class="form-label" id="locationLabel">{% if is_admin %}Found Location{% else %}Lost Location{% endif %} <span class="required">*</span></label>
+                    <input type="text" id="lost_location" name="lost_location" class="form-control" placeholder="e.g. Central Library 3rd Floor" required>
+                    <span class="form-hint" id="locationHint">{% if is_admin %}Exact room, lab, or zone where item was discovered.{% else %}Last known campus area or carrel.{% endif %}</span>
                 </div>
 
                 <div class="form-group col-half">
-                    <label for="lost_date" class="form-label">Lost Date <span class="required">*</span></label>
-                    <input type="text" id="lost_date" name="lost_date" class="form-control" value="25-08-2026" placeholder="DD-MM-YYYY" required>
+                    <label for="lost_date" class="form-label" id="dateLabel">{% if is_admin %}Found Date{% else %}Lost Date{% endif %} <span class="required">*</span></label>
+                    <input type="text" id="lost_date" name="lost_date" class="form-control" value="28-11-2026" placeholder="DD-MM-YYYY" required>
+                    <span class="form-hint">Date of occurrence.</span>
                 </div>
             </div>
 
             <div class="form-actions">
-                <button type="submit" class="btn btn-primary btn-lg">
-                    Submit Report
+                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                    <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span id="submitBtnText">{% if is_admin %}Register Found Item{% else %}Submit Lost Report{% endif %}</span>
                 </button>
-                <a href="{{ url_for('routes.my_reports') }}" class="btn btn-secondary">Cancel</a>
+                <a href="{{ url_for('routes.admin' if is_admin else 'routes.dashboard') }}" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
     </div>

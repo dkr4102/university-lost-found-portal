@@ -13,8 +13,10 @@ backend/
 │   ├── models/          # Conceptual entity dataclasses
 │   └── utils/           # SQLite connection & database initialization
 │
+├── tests/               # Integration, auth & role-based security test suite
 ├── config.py            # Central path & application configuration
 ├── main.py              # Application entry point & factory
+├── wsgi.py              # WSGI server adapter
 ├── requirements.txt     # Python dependencies
 └── README.md
 ```

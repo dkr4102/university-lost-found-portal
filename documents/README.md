@@ -20,7 +20,14 @@ documents/
 │   └── sql_reference.md              # DDL, DML, JOIN, and SQLite operation reference
 │
 ├── Screenshots/
-│   └── README.md                     # UI walkthrough & DB Browser screenshots
+│   ├── README.md                     # UI walkthrough & live portal screenshots
+│   ├── dashboard.png
+│   ├── img_admin_login.png
+│   ├── img_browse.png
+│   ├── img_dashboard.png
+│   └── img_report.png
 │
+├── PROJECT_REPORT.html               # Printable full academic project report
+├── PROJECT_REPORT.md                 # Full academic project report (Markdown)
 └── README.md
 ```

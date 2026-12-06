@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In | University Lost & Found{% endblock %}
+
+{% block body_class %}auth-video-page{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block background_media %}
+    {% include "_auth_video_bg.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="card login-card auth-glass-box">
+        <div class="auth-box-topbar">
+            <span class="auth-portal-tag">
+                <span class="auth-tag-dot"></span>
+                UNIVERSITY PORTAL
+            </span>
+            <a href="{{ url_for('routes.landing') }}" class="auth-home-pill" title="Return to Home">
+                <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Home
+            </a>
+        </div>
+
+        <div class="login-header">
+            <div class="login-symbol">
+                <svg class="svg-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </div>
+            <h1 class="login-title">Portal Sign In</h1>
+            <p class="login-subtitle">Access your Lost &amp; Found reports and instant recovery alerts.</p>
+        </div>
+
+        <form action="{{ url_for('routes.login') }}" method="POST" class="styled-form">
+            {% if next_url %}
+                <input type="hidden" name="next" value="{{ next_url }}">
+            {% endif %}
+
+            <div class="form-group">
+                <label for="email" class="form-label">University Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" value="{{ email or '' }}" placeholder="e.g. rahul@university.edu" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password <span class="required">*</span></label>
+                <div class="password-input-group">
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                    <button type="button" class="btn-toggle-password" data-toggle-target="password" title="Toggle password visibility">
+                        <svg class="svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-actions login-actions">
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    Sign In
+                </button>
+            </div>
+        </form>
+
+        <div class="auth-footer-link">
+            <span>New to the portal?</span>
+            <a href="{{ url_for('routes.register') }}">Create an Account</a>
+        </div>
+
+        <div class="demo-role-section">
+            <div class="demo-role-title">
+                <span>1-Click Role Switch (Demo)</span>
+            </div>
+            <div class="demo-role-grid">
+                <button type="button" class="demo-role-card card-student" onclick="selectDemoRole('rahul@university.edu', 'student@123')" title="Sign in as Student Rahul Verma">
+                    <div class="demo-card-top">
+                        <span class="demo-user-badge badge-role-student">Student</span>
+                        <span class="demo-arrow">&rarr;</span>
+                    </div>
+                    <div class="demo-user-name">Rahul Verma</div>
+                    <div class="demo-user-desc">Personal reports</div>
+                </button>
+
+                <button type="button" class="demo-role-card card-faculty" onclick="selectDemoRole('rjenkins@university.edu', 'student@123')" title="Sign in as Faculty Prof. Robert Jenkins">
+                    <div class="demo-card-top">
+                        <span class="demo-user-badge badge-role-faculty">Faculty</span>
+                        <span class="demo-arrow">&rarr;</span>
+                    </div>
+                    <div class="demo-user-name">Prof. Jenkins</div>
+                    <div class="demo-user-desc">Faculty access</div>
+                </button>
+
+                <button type="button" class="demo-role-card card-admin" onclick="selectDemoRole('admin@university.edu', 'admin@123')" title="Sign in as Security Admin">
+                    <div class="demo-card-top">
+                        <span class="demo-user-badge badge-role-admin">Admin</span>
+                        <span class="demo-arrow">&rarr;</span>
+                    </div>
+                    <div class="demo-user-name">Security Desk</div>
+                    <div class="demo-user-desc">Full inventory</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectDemoRole(email, password) {
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        if (emailInput && passwordInput) {
+            emailInput.value = email;
+            passwordInput.value = password;
+            const form = document.querySelector('.styled-form');
+            if (form) {
+                form.submit();
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role');
+        if (role === 'student') {
+            document.getElementById('email').value = 'rahul@university.edu';
+            document.getElementById('password').value = 'student@123';
+        } else if (role === 'faculty') {
+            document.getElementById('email').value = 'rjenkins@university.edu';
+            document.getElementById('password').value = 'student@123';
+        } else if (role === 'admin') {
+            document.getElementById('email').value = 'admin@university.edu';
+            document.getElementById('password').value = 'admin@123';
+        }
+    });
+</script>
+{% endblock %}

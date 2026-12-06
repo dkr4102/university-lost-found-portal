@@ -97,4 +97,51 @@
         </table>
     </div>
 </div>
+
+<!-- Registered Database Users Directory (Admin Audit View) -->
+<div class="card" style="margin-top: 18px;">
+    <div class="card-header">
+        <div class="header-with-icon">
+            <svg class="svg-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+            </svg>
+            <h2 class="card-title">Registered Users in SQLite Database</h2>
+        </div>
+        <span class="badge badge-neutral">{{ users|length }} Users Total</span>
+    </div>
+
+    <div class="table-container">
+        <table class="app-table">
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Role</th>
+                    <th>Total Reports</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if users %}
+                    {% for u in users %}
+                    <tr>
+                        <td class="text-mono">#{{ u.user_id }}</td>
+                        <td><strong>{{ u.name }}</strong></td>
+                        <td class="text-mono">{{ u.email }}</td>
+                        <td><span class="role-badge role-{{ u.role|lower }}">{{ u.role|upper }}</span></td>
+                        <td><span class="badge badge-info">{{ u.total_reports }} reports</span></td>
+                        <td class="text-muted text-xs">{{ u.created_at or '—' }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="table-empty">No registered users in database.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}
