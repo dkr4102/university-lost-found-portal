@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations &amp; DBMS Analytics Dashboard | University Lost & Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css?v=white-glass2">
+</head>
+<body class="">
+    
+
+    
+    <!-- Minimalist Top Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-symbol">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                            <path d="M6 6h10M6 10h10"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <span class="brand-badge">UNIVERSITY PORTAL</span>
+                        <span class="brand-name">Lost & Found Department</span>
+                    </span>
+                </a>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    Home
+                </a>
+                
+                <a href="dashboard.html" class="nav-item active">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="browse.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    Browse Items
+                </a>
+                
+                <a href="report.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    Register Found Item
+                </a>
+                
+                <a href="notifications.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    Notifications
+                    
+                </a>
+                
+                <a href="admin.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    Admin
+                </a>
+                
+                
+            </nav>
+
+            <div class="nav-auth-group">
+                
+                    <div class="nav-profile-wrapper" id="navProfileWrapper">
+                        <button type="button"
+                                class="nav-profile-btn"
+                                id="navProfileBtn"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                aria-label="Lost &amp; Found Department">
+                            <svg class="svg-profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </button>
+
+                        <!-- Hover Tooltip: Shows user name when cursor hovers over the round icon -->
+                        <div class="nav-profile-tooltip" role="tooltip">
+                            Lost &amp; Found Department
+                        </div>
+
+                        <!-- Click Dropdown Menu: Shows profile details and Logout option -->
+                        <div class="nav-profile-dropdown" id="navProfileDropdown" role="menu">
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-name">Lost &amp; Found Department</div>
+                                
+                                    <div class="profile-dropdown-email">admin@university.edu</div>
+                                
+                                
+                                    <span class="nav-role-pill role-pill-admin">ADMIN</span>
+                                
+                            </div>
+                            <div class="profile-dropdown-divider"></div>
+                            <a href="#logout" class="profile-dropdown-logout" role="menuitem">
+                                <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </header>
+    
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+        <div class="container">
+            <!-- Flash Message Alerts -->
+                
+            
+
+            
+<!-- Executive Dashboard Header -->
+<div class="page-header dashboard-header">
+    <div>
+        <div class="header-pretitle">
+            <span class="live-dot"></span>
+            
+            <span>LIVE SYSTEM TELEMETRY &bull; SQLite WAL MODE</span>
+            
+        </div>
+        <h1 class="page-title">
+            
+                University Lost &amp; Found Master Dashboard
+            
+        </h1>
+        <p class="page-subtitle">
+            
+                Comprehensive operational metrics, cross-entity relational registries, and internal database performance metrics.
+            
+        </p>
+    </div>
+    <div class="header-actions">
+        
+        <a href="report.html" class="btn btn-primary btn-sm">
+            <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            Register Found Item
+        </a>
+        
+        <a href="browse.html" class="btn btn-secondary btn-sm">
+            <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Browse Catalog
+        </a>
+        
+        <a href="admin.html" class="btn btn-secondary btn-sm">
+            <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Admin Console
+        </a>
+        
+    </div>
+</div>
+
+<!-- 4 Key Performance Indicator (KPI) Cards -->
+<div class="kpi-grid">
+    <!-- Card 1: Lost Items -->
+    <div class="kpi-card card-lost">
+        <div class="kpi-header">
+            <span class="kpi-label">TOTAL LOST REPORTS</span>
+            <span class="kpi-icon-wrap icon-amber">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+            </span>
+        </div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-subtext">
+            
+                Cumulative reports submitted by campus students &amp; staff
+            
+        </div>
+        <div class="kpi-breakdown">
+            <span class="kpi-chip chip-searching" title="Currently Searching">
+                <strong>3</strong> Searching
+            </span>
+            <span class="kpi-chip chip-found" title="Located by department">
+                <strong>1</strong> Found
+            </span>
+            <span class="kpi-chip chip-collected" title="Collected by owner">
+                <strong>1</strong> Collected
+            </span>
+        </div>
+    </div>
+
+    
+    <!-- Card 2: Found Items (Admin Only) -->
+    <div class="kpi-card card-found">
+        <div class="kpi-header">
+            <span class="kpi-label">FOUND INVENTORY</span>
+            <span class="kpi-icon-wrap icon-blue">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                    <path d="M12 22V12"/>
+                </svg>
+            </span>
+        </div>
+        <div class="kpi-value">7</div>
+        <div class="kpi-subtext">Items turned in to the Lost &amp; Found department</div>
+        <div class="kpi-breakdown">
+            <span class="kpi-chip chip-available" title="Ready to claim in department">
+                <strong>6</strong> Available
+            </span>
+            <span class="kpi-chip chip-claimed" title="Claimed by rightful owner">
+                <strong>1</strong> Claimed
+            </span>
+            <span class="kpi-chip chip-disposed" title="Disposed or recycled">
+                <strong>0</strong> Disposed
+            </span>
+        </div>
+    </div>
+    
+
+    <!-- Card 3: Recovery Rate -->
+    <div class="kpi-card card-recovery">
+        <div class="kpi-header">
+            <span class="kpi-label">RECOVERY / RESOLUTION RATE</span>
+            <span class="kpi-icon-wrap icon-green">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+            </span>
+        </div>
+        <div class="kpi-value">40.0%</div>
+        <div class="kpi-subtext">2 of 5 lost reports resolved or matched</div>
+        <div class="recovery-meter">
+            <div class="recovery-fill" style="width: 40.0%;"></div>
+        </div>
+    </div>
+
+    <!-- Card 4: Community & Registered Users (Admin: all users; User: own account only; Guest: locked) -->
+    
+    <div class="kpi-card card-community">
+        <div class="kpi-header">
+            <span class="kpi-label">REGISTERED USERS &amp; ALERTS</span>
+            <div class="header-actions">
+                <span class="badge badge-success" title="Admin clearance verified">ADMIN UNLOCKED</span>
+                <a href="#logout" class="btn-icon-tiny" title="Lock admin session">
+                    <svg class="svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="kpi-value">5 <span class="kpi-unit">Users</span></div>
+        <div class="kpi-subtext">4 dispatch logs (0 unread)</div>
+        <div class="kpi-breakdown">
+            <span class="kpi-chip chip-role-student"><strong>3</strong> Students</span>
+            <span class="kpi-chip chip-role-faculty"><strong>1</strong> Faculty</span>
+            <span class="kpi-chip chip-role-admin"><strong>1</strong> Admin</span>
+        </div>
+    </div>
+    
+</div>
+
+
+<!-- Visual Analytics & Animated Graph Charts Section -->
+<div class="dashboard-analytics-row">
+    <!-- Category Distribution with Animated Interactive Graph Chart -->
+    <div class="card analytics-card">
+        <div class="card-header">
+            <div class="header-with-icon">
+                <svg class="svg-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+                <h2 class="card-title">Lost Items by Category</h2>
+            </div>
+            <div class="header-actions">
+                <div class="chart-toggle-group">
+                    <button type="button" class="chart-type-btn active" id="btnChartDoughnut" onclick="changeCategoryChartType('doughnut')" title="Doughnut Chart View">Doughnut</button>
+                    <button type="button" class="chart-type-btn" id="btnChartPolarArea" onclick="changeCategoryChartType('polarArea')" title="Polar Area View">Polar</button>
+                    <button type="button" class="chart-type-btn" id="btnChartBar" onclick="changeCategoryChartType('bar')" title="Bar Chart View">Bar</button>
+                </div>
+                <span class="badge badge-neutral">3 Categories</span>
+            </div>
+        </div>
+        <div class="card-body">
+            
+                <div class="category-chart-split">
+                    <!-- Left: Interactive Animated Canvas Chart -->
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="categoryChart" data-total-lost="5"></canvas>
+                        <div id="chartCenterStats" class="chart-center-stats">
+                            <div class="center-num">5</div>
+                            <div class="center-text">Total Lost</div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Detailed Category Breakdown with Color Indicators -->
+                    <div class="category-bars">
+                        
+                        
+                            
+                            
+                            <div class="category-bar-item cat-item-interactive">
+                                <div class="cat-info">
+                                    <span class="cat-name">
+                                        <span class="chart-legend-dot" style="background-color: #0F172A;"></span>
+                                        Electronics
+                                    </span>
+                                    <span class="cat-count"><strong>3</strong> (60.0%)</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar-val" style="width: 60.0%; background: #0F172A;"></div>
+                                </div>
+                            </div>
+                        
+                            
+                            
+                            <div class="category-bar-item cat-item-interactive">
+                                <div class="cat-info">
+                                    <span class="cat-name">
+                                        <span class="chart-legend-dot" style="background-color: #334155;"></span>
+                                        Identification &amp; Cards
+                                    </span>
+                                    <span class="cat-count"><strong>1</strong> (20.0%)</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar-val" style="width: 20.0%; background: #334155;"></div>
+                                </div>
+                            </div>
+                        
+                            
+                            
+                            <div class="category-bar-item cat-item-interactive">
+                                <div class="cat-info">
+                                    <span class="cat-name">
+                                        <span class="chart-legend-dot" style="background-color: #475569;"></span>
+                                        Books &amp; Stationery
+                                    </span>
+                                    <span class="cat-count"><strong>1</strong> (20.0%)</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar-val" style="width: 20.0%; background: #475569;"></div>
+                                </div>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+        </div>
+    </div>
+
+    <!-- Campus Location Hotspots & Frequency Chart -->
+    <div class="card analytics-card">
+        <div class="card-header">
+            <div class="header-with-icon">
+                <svg class="svg-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <h2 class="card-title">Campus Activity Hotspots</h2>
+            </div>
+            <span class="badge badge-neutral">Incident Frequency</span>
+        </div>
+        <div class="card-body">
+            
+                <div class="chart-canvas-wrapper" style="height: 140px; margin-bottom: 14px;">
+                    <canvas id="hotspotsChart"></canvas>
+                </div>
+                <div class="hotspots-list">
+                    
+                        <div class="hotspot-item">
+                            <div class="hotspot-rank">#1</div>
+                            <div class="hotspot-details">
+                                <div class="hotspot-name">Sports Gymnasium</div>
+                                <div class="hotspot-meta">Reported lost or turned-in found location</div>
+                            </div>
+                            <span class="badge badge-info">2 records</span>
+                        </div>
+                    
+                        <div class="hotspot-item">
+                            <div class="hotspot-rank">#2</div>
+                            <div class="hotspot-details">
+                                <div class="hotspot-name">Student Dining Hall</div>
+                                <div class="hotspot-meta">Reported lost or turned-in found location</div>
+                            </div>
+                            <span class="badge badge-info">1 records</span>
+                        </div>
+                    
+                        <div class="hotspot-item">
+                            <div class="hotspot-rank">#3</div>
+                            <div class="hotspot-details">
+                                <div class="hotspot-name">Student Center</div>
+                                <div class="hotspot-meta">Reported lost or turned-in found location</div>
+                            </div>
+                            <span class="badge badge-info">1 records</span>
+                        </div>
+                    
+                        <div class="hotspot-item">
+                            <div class="hotspot-rank">#4</div>
+                            <div class="hotspot-details">
+                                <div class="hotspot-name">Physics Lecture Hall 101</div>
+                                <div class="hotspot-meta">Reported lost or turned-in found location</div>
+                            </div>
+                            <span class="badge badge-info">1 records</span>
+                        </div>
+                    
+                        <div class="hotspot-item">
+                            <div class="hotspot-rank">#5</div>
+                            <div class="hotspot-details">
+                                <div class="hotspot-name">Math Block Hall 2</div>
+                                <div class="hotspot-meta">Reported lost or turned-in found location</div>
+                            </div>
+                            <span class="badge badge-info">1 records</span>
+                        </div>
+                    
+                        <div class="hotspot-item">
+                            <div class="hotspot-rank">#6</div>
+                            <div class="hotspot-details">
+                                <div class="hotspot-name">Library 1st Floor</div>
+                                <div class="hotspot-meta">Reported lost or turned-in found location</div>
+                            </div>
+                            <span class="badge badge-info">1 records</span>
+                        </div>
+                    
+                </div>
+            
+        </div>
+    </div>
+</div>
+
+<!-- All Details Master Tab Section -->
+<div class="card master-details-card">
+    <div class="master-tabs-header">
+        <div class="tabs-nav-bar">
+            <button class="tab-btn active" onclick="switchDashboardTab('lost-tab', this)">
+                <svg class="svg-tab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                Lost Items Registry
+                <span class="tab-count-badge">5</span>
+            </button>
+            
+            <button class="tab-btn" onclick="switchDashboardTab('found-tab', this)">
+                <svg class="svg-tab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                </svg>
+                Found Items Inventory
+                <span class="tab-count-badge">7</span>
+            </button>
+            
+            <button class="tab-btn" onclick="switchDashboardTab('users-tab', this)">
+                <svg class="svg-tab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                </svg>
+                Registered Users &amp; Roles
+                <span class="tab-count-badge">5</span>
+            </button>
+            <button class="tab-btn" onclick="switchDashboardTab('notifs-tab', this)">
+                <svg class="svg-tab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                Notification Logs
+                <span class="tab-count-badge">4</span>
+            </button>
+            
+            <button class="tab-btn" onclick="switchDashboardTab('db-tab', this)">
+                <svg class="svg-tab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                </svg>
+                Physical DBMS Architecture
+                <span class="tab-count-badge">4 Tables</span>
+            </button>
+            
+        </div>
+
+        <!-- Live Instant Search Input -->
+        <div class="dashboard-search-wrapper">
+            <svg class="svg-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="dashboardSearchInput" class="dashboard-search-input" placeholder="Live filter across all records..." onkeyup="filterDashboardTables()">
+            <button type="button" class="btn-clear-search" onclick="clearDashboardSearch()" title="Clear search">&times;</button>
+        </div>
+    </div>
+
+    <!-- TAB 1: ALL LOST ITEMS DETAILS -->
+    <div id="lost-tab" class="dashboard-tab-content active">
+        <div class="table-container">
+            <table class="app-table searchable-table" id="lostItemsTable">
+                <thead>
+                    <tr>
+                        <th style="width: 70px;">ID</th>
+                        <th>Item Name &amp; Description</th>
+                        <th>Category</th>
+                        <th>Reported By (User)</th>
+                        <th>Lost Location</th>
+                        <th>Date Lost</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    
+    <!-- TAB 2: ALL FOUND ITEMS DETAILS (Admin Only) -->
+    <div id="found-tab" class="dashboard-tab-content">
+        <div class="table-container">
+            <table class="app-table searchable-table" id="foundItemsTable">
+                <thead>
+                    <tr>
+                        <th style="width: 70px;">ID</th>
+                        <th>Item Name &amp; Description</th>
+                        <th>Found Location</th>
+                        <th>Found Date</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    
+
+    <!-- TAB 3: ALL USERS & ROLES DETAILS -->
+    <div id="users-tab" class="dashboard-tab-content">
+        <div class="table-container">
+            <table class="app-table searchable-table" id="usersTable">
+                <thead>
+                    <tr>
+                        <th style="width: 70px;">User ID</th>
+                        <th>Full Name</th>
+                        <th>Email Address</th>
+                        <th>Role</th>
+                        <th>Total Reports Filed</th>
+                        <th>Registered At</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TAB 4: ALL NOTIFICATION LOGS DETAILS -->
+    <div id="notifs-tab" class="dashboard-tab-content">
+        <div class="table-container">
+            <table class="app-table searchable-table" id="notificationsTable">
+                <thead>
+                    <tr>
+                        <th style="width: 70px;">ID</th>
+                        <th>Recipient</th>
+                        <th>Message Content</th>
+                        <th>Read Status</th>
+                        <th>Sent Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    
+    <!-- TAB 5: PHYSICAL DBMS ARCHITECTURE & SPECS (Admin Only) -->
+    <div id="db-tab" class="dashboard-tab-content">
+        <div class="db-metrics-panel">
+            <div class="db-specs-grid">
+                <div class="spec-card">
+                    <span class="spec-label">DATABASE FILE</span>
+                    <span class="spec-value">lost_and_found.db</span>
+                    <span class="spec-hint">database/lost_and_found.db</span>
+                </div>
+                <div class="spec-card">
+                    <span class="spec-label">FILE SIZE</span>
+                    <span class="spec-value">48.0 KB</span>
+                    <span class="spec-hint">49152 bytes</span>
+                </div>
+                <div class="spec-card">
+                    <span class="spec-label">PAGE SIZE / COUNT</span>
+                    <span class="spec-value">4096 B / 12</span>
+                    <span class="spec-hint">SQLite B-Tree storage pages</span>
+                </div>
+                <div class="spec-card">
+                    <span class="spec-label">JOURNAL MODE</span>
+                    <span class="spec-value text-mono">DELETE</span>
+                    <span class="spec-hint">Write-Ahead Logging enabled</span>
+                </div>
+                <div class="spec-card">
+                    <span class="spec-label">ENCODING</span>
+                    <span class="spec-value text-mono">UTF-8</span>
+                    <span class="spec-hint">Character Encoding</span>
+                </div>
+            </div>
+
+            <h3 class="section-subheading" style="margin-top: 24px;">Relational Tables &amp; Internal Schema Definitions</h3>
+            <div class="table-schemas-list">
+                
+                    <div class="schema-block">
+                        <div class="schema-header">
+                            <span class="schema-name">
+                                <svg class="svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="3" y1="9" x2="21" y2="9"/>
+                                    <line x1="9" y1="21" x2="9" y2="9"/>
+                                </svg>
+                                Table: <strong>users</strong>
+                            </span>
+                            <span class="badge badge-success">5 Rows Live</span>
+                        </div>
+                        <pre class="schema-sql"><code>CREATE TABLE users (
+    user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL DEFAULT &#39;&#39;,
+    role TEXT NOT NULL CHECK(role IN (&#39;student&#39;, &#39;faculty&#39;, &#39;admin&#39;)),
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+)</code></pre>
+                    </div>
+                
+                    <div class="schema-block">
+                        <div class="schema-header">
+                            <span class="schema-name">
+                                <svg class="svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="3" y1="9" x2="21" y2="9"/>
+                                    <line x1="9" y1="21" x2="9" y2="9"/>
+                                </svg>
+                                Table: <strong>lost_items</strong>
+                            </span>
+                            <span class="badge badge-success">5 Rows Live</span>
+                        </div>
+                        <pre class="schema-sql"><code>CREATE TABLE lost_items (
+    lost_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    item_name TEXT NOT NULL,
+    category TEXT,
+    description TEXT,
+    lost_location TEXT,
+    lost_date TEXT,
+    status TEXT NOT NULL DEFAULT &#39;SEARCHING&#39; CHECK(status IN (&#39;SEARCHING&#39;, &#39;FOUND&#39;, &#39;COLLECTED&#39;)),
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(user_id) ON DELETE CASCADE
+)</code></pre>
+                    </div>
+                
+                    <div class="schema-block">
+                        <div class="schema-header">
+                            <span class="schema-name">
+                                <svg class="svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="3" y1="9" x2="21" y2="9"/>
+                                    <line x1="9" y1="21" x2="9" y2="9"/>
+                                </svg>
+                                Table: <strong>found_items</strong>
+                            </span>
+                            <span class="badge badge-success">7 Rows Live</span>
+                        </div>
+                        <pre class="schema-sql"><code>CREATE TABLE found_items (
+    found_item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    item_name TEXT NOT NULL,
+    description TEXT,
+    found_location TEXT,
+    found_date TEXT,
+    status TEXT DEFAULT &#39;AVAILABLE&#39; CHECK(status IN (&#39;AVAILABLE&#39;, &#39;CLAIMED&#39;, &#39;DISPOSED&#39;)),
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(user_id) ON DELETE SET NULL
+)</code></pre>
+                    </div>
+                
+                    <div class="schema-block">
+                        <div class="schema-header">
+                            <span class="schema-name">
+                                <svg class="svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="3" y1="9" x2="21" y2="9"/>
+                                    <line x1="9" y1="21" x2="9" y2="9"/>
+                                </svg>
+                                Table: <strong>notifications</strong>
+                            </span>
+                            <span class="badge badge-success">4 Rows Live</span>
+                        </div>
+                        <pre class="schema-sql"><code>CREATE TABLE notifications (
+    notification_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    message TEXT NOT NULL,
+    is_read INTEGER DEFAULT 0 CHECK(is_read IN (0, 1)),
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(user_id) ON DELETE CASCADE
+)</code></pre>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Chart.js Engine (Vendor & CDN Fallback) -->
+<script src="static/js/chart.min.js"></script>
+<script>
+    if (typeof Chart === 'undefined') {
+        const fallback = document.createElement('script');
+        fallback.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+        document.head.appendChild(fallback);
+    }
+</script>
+
+<!-- Data payloads for safe client-side script consumption -->
+<script id="categoryDataJson" type="application/json">
+[{"category": "Electronics", "count": 3}, {"category": "Identification \u0026 Cards", "count": 1}, {"category": "Books \u0026 Stationery", "count": 1}]
+</script>
+<script id="hotspotsDataJson" type="application/json">
+[{"count": 2, "location": "Sports Gymnasium"}, {"count": 1, "location": "Student Dining Hall"}, {"count": 1, "location": "Student Center"}, {"count": 1, "location": "Physics Lecture Hall 101"}, {"count": 1, "location": "Math Block Hall 2"}, {"count": 1, "location": "Library 1st Floor"}]
+</script>
+
+<script>
+
+    // Tab switching controller
+    function switchDashboardTab(tabId, btnElement) {
+        document.querySelectorAll('.dashboard-tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+        const targetTab = document.getElementById(tabId);
+        if (targetTab) {
+            targetTab.classList.add('active');
+        }
+        if (btnElement) {
+            btnElement.classList.add('active');
+        }
+    }
+
+    // Live search filter across active table rows
+    function filterDashboardTables() {
+        const query = document.getElementById('dashboardSearchInput').value.toLowerCase().trim();
+        const tables = document.querySelectorAll('.searchable-table');
+
+        tables.forEach(table => {
+            const rows = table.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                if (row.classList.contains('table-empty')) return;
+                const text = row.innerText.toLowerCase();
+                if (query === '' || text.includes(query)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    // Clear search
+    function clearDashboardSearch() {
+        const input = document.getElementById('dashboardSearchInput');
+        input.value = '';
+        filterDashboardTables();
+        input.focus();
+    }
+</script>
+
+        </div>
+    </main>
+
+    
+    <!-- Clean Minimal Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <span class="footer-dot"></span>
+                <span>University Lost & Found Department &mdash; Campus Facilities & Safety</span>
+            </div>
+            <div class="footer-meta">
+                <span>Central Office: Room 104, Student Center</span>
+            </div>
+        </div>
+    </footer>
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.getElementById('navProfileWrapper');
+            const btn = document.getElementById('navProfileBtn');
+            if (!wrapper || !btn) return;
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = wrapper.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrapper.contains(e.target)) {
+                    wrapper.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    wrapper.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+<script src="static/js/gh_pages_app.js?v=gh1"></script>
+</body>
+</html>

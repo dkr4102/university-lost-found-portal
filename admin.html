@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | University Lost & Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css?v=white-glass2">
+</head>
+<body class="">
+    
+
+    
+    <!-- Minimalist Top Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-symbol">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                            <path d="M6 6h10M6 10h10"/>
+                        </svg>
+                    </span>
+                    <span class="brand-text">
+                        <span class="brand-badge">UNIVERSITY PORTAL</span>
+                        <span class="brand-name">Lost & Found Department</span>
+                    </span>
+                </a>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    Home
+                </a>
+                
+                <a href="dashboard.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="browse.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    Browse Items
+                </a>
+                
+                <a href="report.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="16"/>
+                        <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    Register Found Item
+                </a>
+                
+                <a href="notifications.html" class="nav-item ">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    Notifications
+                    
+                </a>
+                
+                <a href="admin.html" class="nav-item active">
+                    <svg class="svg-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    Admin
+                </a>
+                
+                
+            </nav>
+
+            <div class="nav-auth-group">
+                
+                    <div class="nav-profile-wrapper" id="navProfileWrapper">
+                        <button type="button"
+                                class="nav-profile-btn"
+                                id="navProfileBtn"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                aria-label="Lost &amp; Found Department">
+                            <svg class="svg-profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </button>
+
+                        <!-- Hover Tooltip: Shows user name when cursor hovers over the round icon -->
+                        <div class="nav-profile-tooltip" role="tooltip">
+                            Lost &amp; Found Department
+                        </div>
+
+                        <!-- Click Dropdown Menu: Shows profile details and Logout option -->
+                        <div class="nav-profile-dropdown" id="navProfileDropdown" role="menu">
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-name">Lost &amp; Found Department</div>
+                                
+                                    <div class="profile-dropdown-email">admin@university.edu</div>
+                                
+                                
+                                    <span class="nav-role-pill role-pill-admin">ADMIN</span>
+                                
+                            </div>
+                            <div class="profile-dropdown-divider"></div>
+                            <a href="#logout" class="profile-dropdown-logout" role="menuitem">
+                                <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </header>
+    
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+        <div class="container">
+            <!-- Flash Message Alerts -->
+            
+                
+            
+
+            
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Department Admin Dashboard</h1>
+        <p class="page-subtitle">Inspect campus lost reports and update item statuses.</p>
+    </div>
+    <div class="header-actions">
+        <a href="#logout" class="btn btn-secondary btn-sm" title="Log out from Admin session">
+            <svg class="svg-btn-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            Logout
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div class="header-with-icon">
+            <svg class="svg-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <h2 class="card-title">All Lost Item Reports</h2>
+        </div>
+        <span class="badge badge-neutral">5 Reports Total</span>
+    </div>
+
+    <div class="table-container">
+        <table class="app-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item Name</th>
+                    <th>Student Name</th>
+                    <th>Category</th>
+                    <th>Lost Location</th>
+                    <th>Lost Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Registered Database Users Directory (Admin Audit View) -->
+<div class="card" style="margin-top: 18px;">
+    <div class="card-header">
+        <div class="header-with-icon">
+            <svg class="svg-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+            </svg>
+            <h2 class="card-title">Registered Users in SQLite Database</h2>
+        </div>
+        <span class="badge badge-neutral">5 Users Total</span>
+    </div>
+
+    <div class="table-container">
+        <table class="app-table">
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                    <th>Role</th>
+                    <th>Total Reports</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+        </div>
+    </main>
+
+    
+    <!-- Clean Minimal Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <span class="footer-dot"></span>
+                <span>University Lost & Found Department &mdash; Campus Facilities & Safety</span>
+            </div>
+            <div class="footer-meta">
+                <span>Central Office: Room 104, Student Center</span>
+            </div>
+        </div>
+    </footer>
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.getElementById('navProfileWrapper');
+            const btn = document.getElementById('navProfileBtn');
+            if (!wrapper || !btn) return;
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = wrapper.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrapper.contains(e.target)) {
+                    wrapper.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    wrapper.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+<script src="static/js/gh_pages_app.js?v=gh1"></script>
+</body>
+</html>

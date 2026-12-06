@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | University Lost & Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css?v=white-glass2">
+</head>
+<body class="auth-video-page">
+    
+    <div class="auth-video-bg" aria-hidden="true">
+    <video id="authBgVideo" class="auth-video-element" autoplay muted loop playsinline preload="auto" disablePictureInPicture>
+        <source src="static/video/bg.mp4" type="video/mp4">
+    </video>
+    <div class="auth-video-overlay"></div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const bgVideo = document.getElementById('authBgVideo');
+        if (bgVideo) {
+            bgVideo.muted = true;
+            bgVideo.defaultMuted = true;
+            bgVideo.volume = 0;
+            bgVideo.loop = true;
+            bgVideo.play().catch(() => {});
+        }
+
+        document.querySelectorAll('.btn-toggle-password').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-toggle-target');
+                const input = document.getElementById(targetId);
+                const svg = btn.querySelector('svg');
+                if (!input || !svg) return;
+                const isPassword = input.getAttribute('type') === 'password';
+                input.setAttribute('type', isPassword ? 'text' : 'password');
+                svg.innerHTML = isPassword
+                    ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+                    : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+            });
+        });
+    });
+</script>
+
+
+    
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+        <div class="container">
+            <!-- Flash Message Alerts -->
+            
+                
+            
+
+            
+<div class="login-wrapper">
+    <div class="card login-card auth-glass-box">
+        <div class="auth-box-topbar">
+            <span class="auth-portal-tag">
+                <span class="auth-tag-dot"></span>
+                UNIVERSITY PORTAL
+            </span>
+            <a href="index.html" class="auth-home-pill" title="Return to Home">
+                <svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Home
+            </a>
+        </div>
+
+        <div class="login-header">
+            <div class="login-symbol">
+                <svg class="svg-header" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </div>
+            <h1 class="login-title">Portal Sign In</h1>
+            <p class="login-subtitle">Access your Lost &amp; Found reports and instant recovery alerts.</p>
+        </div>
+
+        <form action="login.html" method="POST" class="styled-form">
+            
+
+            <div class="form-group">
+                <label for="email" class="form-label">University Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" value="" placeholder="e.g. rahul@university.edu" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password <span class="required">*</span></label>
+                <div class="password-input-group">
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                    <button type="button" class="btn-toggle-password" data-toggle-target="password" title="Toggle password visibility">
+                        <svg class="svg-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-actions login-actions">
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    <svg class="svg-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    Sign In
+                </button>
+            </div>
+        </form>
+
+        <div class="auth-footer-link">
+            <span>New to the portal?</span>
+            <a href="register.html">Create an Account</a>
+        </div>
+
+        <div class="demo-role-section">
+            <div class="demo-role-title">
+                <span>1-Click Role Switch (Demo)</span>
+            </div>
+            <div class="demo-role-grid">
+                <button type="button" class="demo-role-card card-student" onclick="selectDemoRole('rahul@university.edu', 'student@123')" title="Sign in as Student Rahul Verma">
+                    <div class="demo-card-top">
+                        <span class="demo-user-badge badge-role-student">Student</span>
+                        <span class="demo-arrow">&rarr;</span>
+                    </div>
+                    <div class="demo-user-name">Rahul Verma</div>
+                    <div class="demo-user-desc">Personal reports</div>
+                </button>
+
+                <button type="button" class="demo-role-card card-faculty" onclick="selectDemoRole('rjenkins@university.edu', 'student@123')" title="Sign in as Faculty Prof. Robert Jenkins">
+                    <div class="demo-card-top">
+                        <span class="demo-user-badge badge-role-faculty">Faculty</span>
+                        <span class="demo-arrow">&rarr;</span>
+                    </div>
+                    <div class="demo-user-name">Prof. Jenkins</div>
+                    <div class="demo-user-desc">Faculty access</div>
+                </button>
+
+                <button type="button" class="demo-role-card card-admin" onclick="selectDemoRole('admin@university.edu', 'admin@123')" title="Sign in as Security Admin">
+                    <div class="demo-card-top">
+                        <span class="demo-user-badge badge-role-admin">Admin</span>
+                        <span class="demo-arrow">&rarr;</span>
+                    </div>
+                    <div class="demo-user-name">Security Desk</div>
+                    <div class="demo-user-desc">Full inventory</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectDemoRole(email, password) {
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        if (emailInput && passwordInput) {
+            emailInput.value = email;
+            passwordInput.value = password;
+            const form = document.querySelector('.styled-form');
+            if (form) {
+                form.submit();
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role');
+        if (role === 'student') {
+            document.getElementById('email').value = 'rahul@university.edu';
+            document.getElementById('password').value = 'student@123';
+        } else if (role === 'faculty') {
+            document.getElementById('email').value = 'rjenkins@university.edu';
+            document.getElementById('password').value = 'student@123';
+        } else if (role === 'admin') {
+            document.getElementById('email').value = 'admin@university.edu';
+            document.getElementById('password').value = 'admin@123';
+        }
+    });
+</script>
+
+        </div>
+    </main>
+
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.getElementById('navProfileWrapper');
+            const btn = document.getElementById('navProfileBtn');
+            if (!wrapper || !btn) return;
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = wrapper.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrapper.contains(e.target)) {
+                    wrapper.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    wrapper.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+<script src="static/js/gh_pages_app.js?v=gh1"></script>
+</body>
+</html>
