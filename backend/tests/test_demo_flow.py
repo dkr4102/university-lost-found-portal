@@ -101,7 +101,14 @@ def run_tests():
     # -------------------------------------------------------------------------
     # 8. Student reports lost item & Admin marks it as found
     # -------------------------------------------------------------------------
-    res = client.post('/report', data={
+    student_client = app.test_client()
+    res_stu_login = student_client.post('/login', data={
+        'email': 'rahul@university.edu',
+        'password': 'student@123'
+    }, follow_redirects=True)
+    assert res_stu_login.status_code == 200
+
+    res = student_client.post('/report', data={
         'item_name': 'Demo Security Book',
         'category': 'Books & Stationery',
         'description': 'Textbook for testing',

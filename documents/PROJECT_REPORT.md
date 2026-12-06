@@ -280,11 +280,11 @@ erDiagram
 5. **Collection & Verification:** The student retrieves their belongings; the item status is finalized to `COLLECTED`.
 
 ### 6.3 Live URLs & Access Endpoints
-- **Master Analytics Dashboard:** [https://rathodharsh1809-rgb.github.io/university-lost-found-dbms/](https://rathodharsh1809-rgb.github.io/university-lost-found-dbms/)
-- **Public Inventory Catalog:** [https://rathodharsh1809-rgb.github.io/university-lost-found-dbms/browse.html](https://rathodharsh1809-rgb.github.io/university-lost-found-dbms/browse.html)
-- **Lost Item Submission Form:** [https://rathodharsh1809-rgb.github.io/university-lost-found-dbms/report.html](https://rathodharsh1809-rgb.github.io/university-lost-found-dbms/report.html)
-- **Protected Admin Access:** [https://rathodharsh1809-rgb.github.io/university-lost-found-dbms/admin_login.html](https://rathodharsh1809-rgb.github.io/university-lost-found-dbms/admin_login.html) (Password: `admin@123`)
-- **Source Code Repository:** [https://github.com/rathodharsh1809-rgb/university-lost-found-dbms](https://github.com/rathodharsh1809-rgb/university-lost-found-dbms)
+- **Master Analytics Dashboard:** [https://dkr4102.github.io/university-lost-found-portal/](https://dkr4102.github.io/university-lost-found-portal/)
+- **Public Inventory Catalog:** [https://dkr4102.github.io/university-lost-found-portal/browse.html](https://dkr4102.github.io/university-lost-found-portal/browse.html)
+- **Lost Item Submission Form:** [https://dkr4102.github.io/university-lost-found-portal/report.html](https://dkr4102.github.io/university-lost-found-portal/report.html)
+- **Protected Admin Access:** [https://dkr4102.github.io/university-lost-found-portal/admin_login.html](https://dkr4102.github.io/university-lost-found-portal/admin_login.html) (Password: `admin@123`)
+- **Source Code Repository:** [https://github.com/dkr4102/university-lost-found-portal](https://github.com/dkr4102/university-lost-found-portal)
 
 ---
 
